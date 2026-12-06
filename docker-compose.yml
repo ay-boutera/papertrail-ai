@@ -1,0 +1,11 @@
+services:
+  jupyter:
+    build: .
+    user: "1000:1000"
+    environment:
+      HOME: /tmp
+    ports:
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - .:/app
+      - ./data/historical:/app/data/historical:ro
